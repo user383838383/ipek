@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sürdürülebilir Moda & Geri Dönüşüm</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Temel ayarlar */
+    :root {
+      --color-primary: #1b5e20;
+      --color-primary-dark: #003300;
+      --color-secondary: #4caf50;
+      --color-bg: #f9f9f9;
+      --color-text: #222;
+      --font-family: 'Poppins', sans-serif;
+      --border-radius: 12px;
+      --transition-speed: 0.35s;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-family);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+
+    .header {
+      background-color: white;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--color-primary);
+      user-select: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 32px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      position: relative;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: var(--color-primary-dark);
+      font-weight: 500;
+      font-size: 1rem;
+      padding: 8px 0;
+      transition: color var(--transition-speed);
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: var(--color-secondary);
+    }
+
+    /* Hero Bölümü */
+
+    .hero {
+      position: relative;
+      height: 90vh;
+      background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1470&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      color: white;
+      text-align: center;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(27, 94, 32, 0.75);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .hero-content h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .hero-content p {
+      font-size: 1.25rem;
+      margin-bottom: 32px;
+      font-weight: 300;
+    }
+
+    .btn-primary {
+      background-color: var(--color-secondary);
+      color: white;
+      padding: 14px 36px;
+      border: none;
+      border-radius: var(--border-radius);
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-primary);
+    }
+
+    /* Bölümler */
+
+    section {
+      padding: 80px 0;
+    }
+
+    section h2 {
+      text-align: center;
+      font-weight: 700;
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      color: var(--color-primary-dark);
+    }
+
+    section p,
+    section ul {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      color: #333;
+    }
+
+    section ul {
+      list-style: none;
+      padding: 0;
+      line-height: 1.8;
+    }
+
+    section ul li {
+      padding-left: 1.5em;
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    section ul li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: var(--color-secondary);
+    }
+
+    /* Geri Dönüşüm Fikirleri Grid */
+
+    .ideas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .idea-card {
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .idea-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    }
+
+    .idea-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-bottom: 4px solid var(--color-secondary);
+    }
+
+    .idea-card h3 {
+      margin: 16px;
+      color: var(--color-primary-dark);
+    }
+
+    .idea-card p {
+      margin: 0 16px 20px 16px;
+      color: #555;
+      flex-grow: 1;
+    }
+
+    /* İletişim Formu */
+
+    form {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    label {
+      font-weight: 600;
+      color: var(--color-primary-dark);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 1.8px solid #ccc;
+      border-radius: var(--border-radius);
+      resize: vertical;
+      transition: border-color 0.3s ease;
+      font-family: var(--font-family);
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus {
+      border-color: var(--color-secondary);
+      outline: none;
+    }
+
+    button[type="submit"] {
+      background-color: var(--color-secondary);
+      color: white;
+      border: none;
+      padding: 16px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button[type="submit"]:hover {
+      background-color: var(--color-primary);
+    }
+
+    /* Footer */
+
+    footer {
+      background-color: var(--color-primary-dark);
+      color: white;
+      padding: 24px 0;
+      text-align: center;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-content p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .social-icons a {
+      color: white;
+      font-size: 1.5rem;
+      margin-left: 16px;
+      text-decoration: none;
+      transition: color 0.3s ease;
+      user-select: none;
+    }
+
+    .social-icons a:hover {
+      color: var(--color-secondary);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 12px 0;
+      }
+
+      nav ul {
+        flex-direction: column;
+        width: 100%;
+        display: none;
+        gap: 16px;
+        margin-top: 12px;
+      }
+
+      nav ul.active {
+        display: flex;
+      }
+
+      .nav-toggle {
+        display: block;
+        background: none;
+        border: none;
+        cursor: pointer;
+      }
+
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+
+      .footer-content {
+        flex-direction: column;
+      }
+
+      .social-icons a {
+        margin-left: 0;
+        margin-right: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container nav-container">
+      <div class="logo">Sürdürülebilir Moda</div>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="nav-link active">Ana Sayfa</a></li>
+          <li><a href="#about" class="nav-link">Hakkımızda</a></li>
+          <li><a href="#ideas" class="nav-link">Geri Dönüşüm Fikirleri</a></li>
+          <li><a href="#tips" class="nav-link">Tavsiyeler</a></li>
+          <li><a href="#contact" class="nav-link">İletişim</a></li>
+        </ul>
+        <button class="nav-toggle" aria-label="Menüyü aç/kapat" id="navToggle">
+          <span style="display:block;width:26px;height:3px;background:#003300;border-radius:3px;position:relative;">
+            <span style="position:absolute;top:-8px;left:0;width:26px;height:3px;background:#003300;border-radius:3px;"></span>
+            <span style="position:absolute;top:8px;left:0;width:26px;height:3px;background:#003300;border-radius:3px;"></span>
+          </span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <h1>Moda Değişiyor, Dünya Değişiyor</h1>
+      <p>Atık kıyafetler ve hızlı moda ile mücadelede sürdürülebilir çözümler sunuyoruz.</p>
+      <a href="#ideas" class="btn-primary">Geri Dönüşüm Fikirlerine Göz At</a>
+    </div>
+  </section>
+
+  <section id="about" class="about container">
+    <h2>Hakkımızda</h2>
+    <p>
+      Moda endüstrisi dünyada en fazla atık üreten sektörlerden biridir. Biz, bu soruna dikkat çekmek ve atık kıyafetlerin yeniden hayat bulmasını sağlamak için buradayız. Doğayı korumak, kaynakları verimli kullanmak ve bilinçli tüketimi teşvik etmek temel hedeflerimizdir.
+    </p>
+  </section>
+
+  <section id="ideas" class="ideas container">
+    <h2>Geri Dönüşüm Fikirleri</h2>
+    <div class="ideas-grid">
+      <article class="idea-card">
+        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=400&q=80" alt="Bez Çanta Yapımı" />
+        <h3>Bez Çanta Yapımı</h3>
+        <p>Eski tişörtlerinizi kesip dikip, dayanıklı ve şık bez çantalar yapabilirsiniz.</p>
+      </article>
+      <article class="idea-card">
+        <img src="https://images.unsplash.com/photo-1542838687-1f69d45f8c92?auto=format&fit=crop&w=400&q=80" alt="Patchwork Tasarım" />
+        <h3>Patchwork Tasarım</h3>
+        <p>Küçük kumaş parçalarını birleştirerek renkli ve özgün patchwork ürünler yaratabilirsiniz.</p>
+      </article>
+      <article class="idea-card">
+        <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&fit=crop&w=400&q=80" alt="Ev Dekorasyonu" />
+        <h3>Ev Dekorasyonu</h3>
+        <p>Eski kıyafetlerinizi yastık veya battaniye gibi dekoratif ürünlere dönüştürebilirsiniz.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="tips" class="tips container">
+    <h2>Moda ve Tüketim Tavsiyeleri</h2>
+    <ul>
+      <li>İhtiyacınız olmayan kıyafetleri satın almamaya dikkat edin.</li>
+      <li>Kıyafetlerinize iyi bakım yaparak ömrünü uzatın.</li>
+      <li>İkinci el ürünleri tercih edin ve destekleyin.</li>
+      <li>Yerel ve sürdürülebilir markaları kullanın.</li>
+      <li>Kendi stilinizi keşfedin ve trendleri takip etmek zorunda kalmayın.</li>
+    </ul>
+  </section>
+
+  <section id="contact" class="contact container">
+    <h2>İletişim</h2>
+    <form id="contactForm" novalidate>
+      <label for="name">İsim</label>
+      <input type="text" id="name" name="name" placeholder="Adınızı girin" required />
+
+      <label for="email">E-posta</label>
+      <input type="email" id="email" name="email" placeholder="E-posta adresinizi girin" required />
+
+      <label for="message">Mesajınız</label>
+      <textarea id="message" name="message" rows="5" placeholder="Mesajınızı yazın" required></textarea>
+
+      <button type="submit" class="btn-primary">Gönder</button>
+    </form>
+  </section>
+
+  <footer>
+    <div class="container footer-content">
+      <p>© 2025 Sürdürülebilir Moda. Tüm hakları saklıdır.</p>
+      <div class="social-icons">
+        <a href="#" aria-label="Facebook" target="_blank">📘</a>
+        <a href="#" aria-label="Instagram" target="_blank">📸</a>
+        <a href="#" aria-label="Twitter" target="_blank">🐦</a>
+      </div>
+    </div>
+  </footer>
+
+  
+</body>
+</html>
